@@ -29,7 +29,7 @@ public class LibraryMain {
 			System.out.println("6. RETURN DATE OF BOOK");
 			System.out.println("7. EXIT");
 			System.out.println("\n=========================");
-			System.out.println("Enter Your Choice (1-7)");
+			System.out.println("Enter Your Choice (1-7): ");
 			
 			int choice=sc.nextInt();
 			switch(choice) {
@@ -54,8 +54,18 @@ public class LibraryMain {
 					sc.nextLine();
 					
 					System.out.println("Enter Quantity: ");
+					b.setQuantity(sc.nextInt());	
+					sc.nextLine();
 					
+					System.out.println("Enter Borrow Date (DD-MM-YYYY):");
+					b.setBorrow_date(sc.nextLine());
 					
+					System.out.println("Enter Return Date (DD-MM-YYYY):");
+					b.setReturn_date(sc.nextLine());
+					
+					et.begin();
+					em.persist(b);
+					et.commit();
 					
 					
 			
@@ -68,6 +78,10 @@ public class LibraryMain {
 
 
 		}
+		// Close resources
+        em.close();
+        emf.close();
+        sc.close();
 		
 
 	}
